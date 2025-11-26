@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menjars i Tradicions - Memory Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="musicaFondo" src="musica_fondo.mp3" loop autoplay></audio>
+    <audio id="sonidoAcierto" src="sonido_acierto.mp3"></audio>
+    <audio id="sonidoError" src="sonido_error.mp3"></audio>
+
+    <div id="pantallaInicio" class="pantalla-completa">
+        <h1>🍽️ Menjars i Tradicions 🍷</h1>
+        <form id="formularioJugador">
+            <label for="nombreJugador">Introduce tu nombre:</label>
+            <input type="text" id="nombreJugador" required maxlength="15">
+            <button type="submit">¡Jugar!</button>
+        </form>
+        <button id="mostrarRankingBtn">Ver Ranking</button>
+    </div>
+
+    <div id="juegoContenedor" style="display: none;">
+        <header>
+            <div id="marcador">
+                <p>Jugador: <strong id="nombreActual"></strong></p>
+                <p>Tiempo: <strong id="tiempo">0:00</strong></p>
+                <p>Movimientos: <strong id="movimientos">0</strong></p>
+            </div>
+            <button id="volverInicioBtn">Volver al Inicio</button>
+        </header>
+
+        <div id="cuadriculaCartas">
+            </div>
+    </div>
+
+    <div id="pantallaRanking" class="pantalla-completa" style="display: none;">
+        <h2>🏆 Ranking - Mejores Jugadores 🏆</h2>
+        <ol id="listaRanking"></ol>
+        <button id="ocultarRankingBtn">Volver</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

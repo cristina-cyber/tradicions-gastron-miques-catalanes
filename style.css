@@ -1,0 +1,150 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* --- Estilos Generales y Pantallas --- */
+.pantalla-completa {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex; /* Añadido para centrar mejor */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#pantallaInicio h1 {
+    color: #a02040; /* Color vino tinto/tradicional */
+    margin-bottom: 30px;
+}
+
+#formularioJugador input[type="text"],
+#pantallaInicio button {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 300px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#pantallaInicio button {
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+#pantallaInicio button:hover {
+    background-color: #45a049;
+}
+
+/* --- Estilos de Juego --- */
+#juegoContenedor {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#marcador p {
+    margin: 5px 15px;
+    display: inline-block;
+    font-size: 1.1em;
+}
+
+/* --- Cuadrícula de Cartas --- */
+#cuadriculaCartas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4x3 para 12 cartas */
+    gap: 10px;
+    perspective: 1000px; /* Para el efecto 3D */
+}
+
+.carta {
+    height: 120px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+
+.carta.emparejada {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.carta.volteada {
+    transform: rotateY(180deg);
+}
+
+.cara-carta, .reverso-carta {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden; 
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.reverso-carta {
+    background-color: #a02040;
+    transform: rotateY(0deg);
+}
+
+.cara-carta {
+    transform: rotateY(180deg);
+    background-color: #fff;
+}
+
+.cara-carta img, .reverso-carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+/* --- Estilos de Ranking --- */
+#listaRanking {
+    list-style-type: none;
+    padding: 0;
+}
+
+#listaRanking li {
+    background-color: #f0f0f0;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    min-width: 300px;
+}
